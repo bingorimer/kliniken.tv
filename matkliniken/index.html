@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matkliniken · Vi skriver ut recept. Sådana man äter.</title>
+<meta name="claude:search" content="Startsida för Matkliniken. Välj hur du har det och få ett enkelt matrecept på ett kvitto. Ärtgrönt och mörkgrönt.">
+<meta name="description" content="Säg hur du har det, så får du ett recept. Enkel, riktig mat som går att laga en vanlig tisdag.">
+<meta name="theme-color" content="#D9E85A">
+<meta property="og:title" content="Matkliniken">
+<meta property="og:description" content="Vi skriver ut recept. Sådana man äter.">
+<meta property="og:url" content="https://matkliniken.se/">
+<link rel="canonical" href="https://matkliniken.se/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316301C'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23D9E85A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Familjen;src:url(f/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Kvitto;src:url(f/courier.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Kvitto;src:url(f/courier-b.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--art:#D9E85A;--gran:#16301C;--papper:#fff;--blek:#F1F6CF;--tomat:#D93A22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--art);color:var(--gran);font:500 18px/1.5 Familjen,system-ui,sans-serif}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--tomat);outline-offset:3px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+.namn{font-weight:700;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:28px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,96px)}
+h2{font-size:clamp(34px,4.6vw,62px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);padding-block:clamp(24px,4vw,56px) clamp(64px,8vw,112px);align-items:start}
+.ing{font-size:clamp(19px,1.6vw,22px);max-width:27em;margin:26px 0 34px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:20px;padding:0;margin-bottom:14px}
+.val{display:flex;flex-wrap:wrap;gap:10px}
+.val button{font:600 18px/1.2 Familjen,sans-serif;color:var(--gran);background:transparent;border:2px solid var(--gran);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+.val button:hover{background:var(--blek)}
+.val button[aria-pressed=true]{background:var(--gran);color:var(--art)}
+.kvitto{background:var(--papper);font:400 16px/1.45 Kvitto,monospace;padding:34px clamp(22px,2.6vw,36px) 46px;filter:drop-shadow(0 18px 26px rgb(22 48 28/.2));clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.kvitto .topp{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dashed var(--gran);padding-bottom:12px;margin-bottom:18px}
+.kvitto h3{font:700 clamp(23px,2vw,28px)/1.12 Kvitto,monospace;letter-spacing:-.03em;margin-bottom:16px}
+.kvitto ul{list-style:none;margin:0 0 16px;padding:0}
+.kvitto li{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.kvitto li span:last-child{text-align:right;flex:none}
+.kvitto ol{margin:0;padding:16px 0 0 26px;border-top:2px dashed var(--gran)}
+.kvitto ol li{display:list-item;padding:3px 0}
+.dos{margin-top:18px;font-weight:700;color:#B52C17}
+.kvitto.ny{animation:ut .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes ut{from{transform:translateY(-22px)}}
+.gran{background:var(--gran);color:var(--art);padding-block:clamp(64px,8vw,120px)}
+.gran .in{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,96px)}
+.gran p{font-size:clamp(20px,1.8vw,25px);line-height:1.4;color:#fff;max-width:27em}
+.gran p+p{margin-top:20px}
+.vit{background:#fff;padding-block:clamp(64px,8vw,120px)}
+.bas{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px}
+.bas div{border-top:2px solid var(--gran);padding:18px 0 34px}
+.bas dt{font-weight:700;font-size:24px;letter-spacing:-.02em}
+.bas dd{margin:6px 0 0;max-width:24em}
+dl{margin:0}
+.slut{padding-block:clamp(64px,8vw,120px)}
+.slut p{font-size:21px;max-width:28em;margin:22px 0 30px}
+.knapp{display:inline-block;background:var(--gran);color:var(--art);font-weight:700;font-size:19px;text-decoration:none;border-radius:999px;padding:16px 28px}
+.knapp:hover{background:#000}
+footer{background:var(--gran);color:#fff;padding-block:36px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px;font-size:16px}
+footer p{max-width:44em}
+footer span{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:860px){.hero .in,.gran .in{grid-template-columns:minmax(0,1fr)}.bas{grid-template-columns:1fr}.bas div{padding-bottom:22px}nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.kvitto.ny{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="namn" href="/">Matkliniken</a><nav aria-label="Huvudmeny"><a href="#skafferiet">Skafferiet</a><a href="#tipsa">Skicka recept</a></nav></div></header>
+<main>
+<section class="hero"><div class="in">
+<div>
+<h1>Vi skriver ut recept. Sådana man äter.</h1>
+<p class="ing">Säg hur du har det i dag, så får du något att laga. Riktig mat, få ingredienser och inget krångel.</p>
+<fieldset><legend>Hur är läget?</legend><div class="val" id="val"></div></fieldset>
+</div>
+<article class="kvitto" id="kvitto" aria-live="polite"></article>
+</div></section>
+<section class="gran"><div class="in">
+<h2>Det började runt ett matbord.</h2>
+<div><p>Jag växte upp på en gård med min mamma och mina tre systrar. Maten och människorna stod i centrum.</p><p>Det är den känslan jag vill ge vidare. Du behöver inte räkna, väga eller förbjuda något. Börja med att laga en sak till dig själv.</p><p>Bingo Rimér</p></div>
+</div></section>
+<section class="vit" id="skafferiet"><div class="in">
+<h2>Ha det här hemma, så löser det sig.</h2>
+<dl class="bas">
+<div><dt>Ägg</dt><dd>Middag på fem minuter när inget annat finns.</dd></div>
+<div><dt>Röda linser</dt><dd>Kokar på en kvart och behöver inte ligga i blöt.</dd></div>
+<div><dt>Bönor på burk</dt><dd>Skölj dem, häll på olja och citron. Klart.</dd></div>
+<div><dt>Makrill i tomat</dt><dd>Fet fisk utan att du behöver laga fisk.</dd></div>
+<div><dt>Havregryn</dt><dd>Frukost, kvällsmat och räddning.</dd></div>
+<div><dt>Frysta grönsaker</dt><dd>Blir inte dåliga medan du har en dålig vecka.</dd></div>
+</dl>
+</div></section>
+<section class="slut" id="tipsa"><div class="in">
+<h2>Vad lagar du när livet är rörigt?</h2>
+<p>Skicka ditt bästa recept. Gärna ett som din mamma, pappa eller mormor lärde dig. Vi provlagar och lägger upp de bästa.</p>
+<a class="knapp" href="mailto:kontakt@lejonkliniken.se?subject=Recept%20till%20Matkliniken">Mejla ditt recept</a>
+</div></section>
+</main>
+<footer><div class="in"><p>Matkliniken handlar om matlagning. Vi behandlar inga sjukdomar. Har du allergier eller får särskild kost av din läkare gäller det före våra recept. Behöver du råd om din hälsa, ring <a href="tel:1177">1177</a>.</p><span><a href="https://kliniken.tv">KLINIKEN.tv</a><a href="https://lejonkliniken.se">Lejonkliniken</a></span></div></footer>
+<script>
+const R=[
+["Jag är slut","Tomatsoppa med linser","2 portioner, 25 min",[["Gul lök","1"],["Röda linser","1,5 dl"],["Krossade tomater","1 burk"],["Vatten","5 dl"],["Buljongtärning","1"],["Olivolja","1 msk"]],["Hacka löken och fräs den mjuk i oljan.","Skölj linserna. Häll i allt och koka 15 minuter.","Smaka av med salt och peppar."],"Ät ur djup tallrik. Resten i frysen."],
+["Jag har bråttom","Omelett med spenat","1 portion, 7 min",[["Ägg","3"],["Fryst spenat","1 näve"],["Riven ost","0,5 dl"],["Smör","1 klick"]],["Tina spenaten i pannan med smöret.","Vispa äggen med salt och häll över.","Strö på ost. Vik när ytan nästan stelnat."],"Ät sittande."],
+["Jag är hungrig jämt","Varma bönor med ägg","1 portion, 12 min",[["Vita bönor","1 burk"],["Ägg","2"],["Vitlök","1 klyfta"],["Citron","0,5"],["Olivolja","1 msk"]],["Koka äggen 7 minuter.","Skölj bönorna. Värm dem med olja och riven vitlök.","Pressa över citron och lägg på äggen."],"En hel tallrik. Inte en halv."],
+["Det är slutet av månaden","Pasta med stekt vitkål","2 portioner, 20 min",[["Pasta","200 g"],["Vitkål","300 g"],["Vitlök","2 klyftor"],["Smör","2 msk"],["Riven ost","1 dl"]],["Strimla kålen och stek den i smör tills den är brun.","Koka pastan. Spara en kaffekopp av vattnet.","Rör ihop allt med vitlök, ost och lite pastavatten."],"Bjud någon. Det räcker."],
+["Jag vill bara ha lugn","Gröt med äpple och kanel","1 portion, 8 min",[["Havregryn","1 dl"],["Vatten","2 dl"],["Äpple","1"],["Kanel","1 krm"],["Mjölk","efter smak"]],["Riv äpplet grovt.","Koka upp gryn, vatten, äpple och en nypa salt.","Låt sjuda 3 minuter. Strö på kanel."],"Långsamt. Telefonen i ett annat rum."]
+];
+const v=document.getElementById('val'),k=document.getElementById('kvitto');
+function visa(i,ny){const r=R[i];[...v.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+k.innerHTML=`<div class="topp"><span>RECEPT</span><span>${r[2]}</span></div><h3>${r[1]}</h3><ul>${r[3].map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul><ol>${r[4].map(x=>`<li>${x}</li>`).join('')}</ol><p class="dos">Dosering: ${r[5]}</p>`;
+if(ny){k.classList.remove('ny');void k.offsetWidth;k.classList.add('ny');if(innerWidth<861)k.scrollIntoView({block:'start'})}}
+R.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r[0];b.onclick=()=>visa(i,true);v.append(b)});visa(0);
+</script>
+</body>
+</html>
